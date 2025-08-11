@@ -1,0 +1,101 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+// Book class
+class Book {
+    private String title;
+    private String author;
+
+    public Book(String title, String author) {
+        this.title = title;
+        this.author = author;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    @Override
+    public String toString() {
+        return "'" + title + "' by " + author;
+    }
+}
+
+// Library class
+public class Library {
+    private List<Book> books;
+
+    public Library() {
+        this.books = new ArrayList<>();
+    }
+
+    // Method to add a book
+    public void addBook(Book book) {
+        books.add(book);
+        System.out.println("Added: " + book);
+    }
+
+    // Method to remove a book
+    public void removeBook(Book book) {
+        if (books.remove(book)) {
+            System.out.println("Removed: " + book);
+        } else {
+            System.out.println("Book not found: " + book);
+        }
+    }
+
+    // Method to display all books
+    public void displayBooks() {
+        System.out.println("\nLibrary Catalog:");
+        for (Book book : books) {
+            System.out.println(book);
+        }
+    }
+
+    public static void main(String[] args) {
+        Library library = new Library();
+        Scanner scanner = new Scanner(System.in);
+
+        while (true) {
+            System.out.println("\nLibrary Menu:");
+            System.out.println("1. Add Book");
+            System.out.println("2. Remove Book");
+            System.out.println("3. Display Books");
+            System.out.println("4. Exit");
+
+            System.out.print("Enter your choice: ");
+            int choice = scanner.nextInt();
+            scanner.nextLine(); // Consume newline left-over
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter book title: ");
+                    String title = scanner.nextLine();
+                    System.out.print("Enter book author: ");
+                    String author = scanner.nextLine();
+                    library.addBook(new Book(title, author));
+                    break;
+                case 2:
+                    System.out.print("Enter book title: ");
+                    title = scanner.nextLine();
+                    System.out.print("Enter book author: ");
+                    author = scanner.nextLine();
+                    library.removeBook(new Book(title, author));
+                    break;
+                case 3:
+                    library.displayBooks();
+                    break;
+                case 4:
+                    System.exit(0);
+                    break;
+                default:
+                    System.out.println("Invalid choice!!try again.");
+            }
+        }
+    }
+}
